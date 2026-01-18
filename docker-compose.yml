@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports:
+      - "80:80"
+    volumes:
+      - ./app:/code/app
+    restart: unless-stopped
