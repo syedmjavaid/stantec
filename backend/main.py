@@ -5,9 +5,9 @@ from fastapi import FastAPI
 app = FastAPI()
 
 
-@app.get("/")
+@app.get("/api/")
 def read_root():
-    return {"Hello": "World"}
+    return {"message": "hello World"}
 
 
 @app.get("/items/{item_id}")
