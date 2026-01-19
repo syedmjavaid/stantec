@@ -1,30 +1,18 @@
 import React from 'react';
 import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Nav from './components/Nav'
+import Home from './pages/Home'
 
 function App() {
 
-    const [data, setData] = useState([])
-
-    useEffect(() => {
-        const fetchData = async () => {
-        try {
-            const res = await fetch('/api/')
-            const json = await res.json()
-            console.log(json)
-            setData(json)
-        } catch (err) {
-            console.error('Failed to fetch data:', err)
-        } 
-        }
-        fetchData()
-    }, [])
-
-
   return (
-    <main>
-        <h1>TEST!!!!</h1>
-        <h2>{data.message}</h2>
-    </main>
+    <BrowserRouter>
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
